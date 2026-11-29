@@ -3,7 +3,6 @@ local generated = require("nixconf.generated")
 local defaults = generated.defaults
 local commands = generated.commands
 local mod = "SUPER"
-local launcher_timers = {}
 local launcher_armed = false
 
 -- Any action while Super is held turns the launcher gesture into a chord.
@@ -59,33 +58,6 @@ local function open_launcher_on_empty_desktop()
 	end
 end
 
-local function run_workspace_launcher(directives, opts)
-	opts = opts or {}
-	local index = 1
-	local initial_workspace = opts.restore and "previous" or nil
-
-	local function step()
-		launcher_timers[directives] = nil
-		local directive = directives[index]
-		if directive == nil then
-			if initial_workspace ~= nil then
-				hl.dispatch(hl.dsp.focus({ workspace = initial_workspace }))
-			end
-			return
-		end
-
-		hl.dispatch(hl.dsp.focus({ workspace = directive.workspace }))
-		hl.dispatch(hl.dsp.exec_cmd(directive.command))
-		index = index + 1
-
-		if directives[index] ~= nil or initial_workspace ~= nil then
-			launcher_timers[directives] = hl.timer(step, { timeout = directive.delay or 250, type = "oneshot" })
-		end
-	end
-
-	step()
-end
-
 bind_exec(mod .. " + RETURN", defaults.tty)
 bind_exec(mod .. " + E", defaults.fileManager)
 bind_exec(mod .. " + B", defaults.browser)
@@ -101,13 +73,7 @@ bind_exec(mod .. " + T", "t3code-desktop")
 bind_exec(mod .. " + Z", defaults.editor)
 bind_exec(mod .. " + N", defaults.editor .. " " .. defaults.home .. "/nixconf")
 if generated.gaming then
-	bind(mod .. " + G", function()
-		run_workspace_launcher({
-			{ workspace = 2, command = "steam" },
-			{ workspace = 3, command = defaults.browser },
-			{ workspace = 9, command = "discord" },
-		})
-	end)
+	bind_exec(mod .. " + G", picker("games"))
 end
 if generated.gameMode then
 	bind_exec(mod .. " + SHIFT + G", "game-mode")

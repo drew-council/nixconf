@@ -15,6 +15,7 @@ Singleton {
 
     readonly property var providers: ({
             apps: apps,
+            games: games,
             clipboard: clipboard,
             audio: audio,
             emoji: emoji,
@@ -43,8 +44,19 @@ Singleton {
         anchor = null;
     }
 
+    LaunchHistory {
+        id: launchHistory
+    }
+
     AppProvider {
         id: apps
+        history: launchHistory
+    }
+
+    AppProvider {
+        id: games
+        history: launchHistory
+        games: true
     }
 
     ClipboardProvider {

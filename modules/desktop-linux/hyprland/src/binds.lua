@@ -69,6 +69,7 @@ bind_exec(mod .. " + SHIFT + B", defaults.browser .. " --incognito duckduckgo.co
 bind_exec(mod .. " + P", "hyprpicker -a")
 bind_exec(mod .. " + EQUAL", defaults.calculator)
 bind_exec(mod .. " + T", "t3code-desktop")
+bind(mod .. " + D", hl.dsp.exec_cmd("discord", { workspace = "9" }))
 
 bind_exec(mod .. " + Z", defaults.editor)
 bind_exec(mod .. " + N", defaults.editor .. " " .. defaults.home .. "/nixconf")

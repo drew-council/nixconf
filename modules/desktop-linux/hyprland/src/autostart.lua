@@ -21,6 +21,13 @@ local startup_commands = {
 		.. " && systemctl --user stop hyprland-session.target && systemctl --user start hyprland-session.target",
 }
 
+-- Steam starts here and nowhere else.
+-- Its own "run at startup" setting writes an XDG autostart entry,
+-- which Hyprland never runs.
+if generated.steamAutostart then
+	table.insert(startup_commands, "steam -silent")
+end
+
 hl.on("hyprland.start", function()
 	for _, command in ipairs(startup_commands) do
 		hl.exec_cmd(command)

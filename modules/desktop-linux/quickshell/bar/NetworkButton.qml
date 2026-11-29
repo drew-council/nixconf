@@ -94,6 +94,7 @@ BarButton {
                     model: Networking.wifiEnabled ? root.networks : []
 
                     PanelRow {
+                        id: row
                         required property var modelData
                         width: column.width
                         glyph: root.strengthGlyph(modelData.signalStrength)
@@ -103,6 +104,15 @@ BarButton {
                         busy: modelData.stateChanging
                         status: modelData.connected ? "Connected" : modelData.known ? "Saved" : ""
                         onClicked: root.choose(modelData)
+
+                        // A saved network without a stored password asks for one.
+                        Connections {
+                            target: row.modelData
+                            function onConnectionFailed(reason) {
+                                if (reason === ConnectionFailReason.NoSecrets)
+                                    root.pending = row.modelData;
+                            }
+                        }
                     }
                 }
 

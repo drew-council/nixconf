@@ -1,10 +1,15 @@
 .pragma library
 
-// match scores text as an in-order, case-insensitive subsequence of query.
-// It returns null when text does not contain every query character.
+// normalize prepares a query for match: lowercase, without whitespace.
+function normalize(query) {
+    return query.toLowerCase().replace(/\s+/g, "");
+}
+
+// match scores text as an in-order, case-insensitive subsequence of q,
+// a query from normalize.
+// It returns null when text does not contain every character of q.
 // Consecutive matches and matches at word starts score higher.
-function match(query, text) {
-    const q = query.toLowerCase().replace(/\s+/g, "");
+function match(q, text) {
     const t = text.toLowerCase();
     const positions = [];
     let score = 0;
@@ -15,7 +20,7 @@ function match(query, text) {
             return null;
         if (found === j + 1)
             score += 4;
-        if (found === 0 || /[\s\-_.\/]/.test(t[found - 1]))
+        if (found === 0 || " \t-_./".includes(t[found - 1]))
             score += 3;
         score += 1 - Math.min(found - j - 1, 10) * 0.1;
         positions.push(found);
@@ -25,29 +30,36 @@ function match(query, text) {
     return { score: score - t.length * 0.01, positions };
 }
 
-// filter ranks items by how well query matches their label,
-// falling back to their search text with a penalty.
+// filter returns the items that query matches, best match first.
+// It matches an item's label, falling back to its search text with a penalty.
 // An item's weight, such as a launch count, breaks near ties,
 // and orders the items when query is empty.
-// Results otherwise keep the original order.
+// Items otherwise keep their original order.
 function filter(items, query) {
-    if (query.trim() === "")
-        return items.map(item => ({ item, positions: [] }))
-            .sort((a, b) => (b.item.weight ?? 0) - (a.item.weight ?? 0));
+    const q = normalize(query);
+    if (q === "")
+        return items.map((item, index) => ({ item, weight: item.weight ?? 0, index }))
+            .sort((a, b) => b.weight - a.weight || a.index - b.index)
+            .map(r => r.item);
     const results = [];
     items.forEach((item, index) => {
-        let m = match(query, item.label);
+        let m = match(q, item.label);
+        let penalty = 0;
         if (!m && item.search) {
-            m = match(query, item.search);
-            if (m)
-                m = { score: m.score - 5, positions: [] };
+            m = match(q, item.search);
+            penalty = 5;
         }
         if (m) {
-            const score = m.score + Math.log2(1 + (item.weight ?? 0)) * 0.4;
-            results.push({ item, positions: m.positions, score, index });
+            const score = m.score - penalty + Math.log2(1 + (item.weight ?? 0)) * 0.4;
+            results.push({ item, score, index });
         }
     });
-    return results.sort((a, b) => b.score - a.score || a.index - b.index);
+    return results.sort((a, b) => b.score - a.score || a.index - b.index).map(r => r.item);
+}
+
+// positions returns the indexes of the characters of text that query matches.
+function positions(query, text) {
+    return match(normalize(query), text)?.positions ?? [];
 }
 
 function escape(s) {

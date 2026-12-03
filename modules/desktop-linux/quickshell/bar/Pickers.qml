@@ -32,7 +32,7 @@ Singleton {
             console.warn(`unknown picker: ${name}`);
             return;
         }
-        // Close first so a picker moving between bar and center recreates its view.
+        // Close first so no other picker shows while kind and anchor change.
         close();
         anchor = item;
         kind = name;
@@ -48,14 +48,20 @@ Singleton {
         id: launchHistory
     }
 
+    IconPaths {
+        id: iconPaths
+    }
+
     AppProvider {
         id: apps
         history: launchHistory
+        icons: iconPaths
     }
 
     AppProvider {
         id: games
         history: launchHistory
+        icons: iconPaths
         games: true
     }
 

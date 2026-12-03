@@ -34,11 +34,13 @@ ShellRoot {
 
     PolkitDialog {}
 
-    LazyLoader {
-        active: Pickers.provider !== null && Pickers.anchor === null
+    // Every picker has its own window, loaded at startup.
+    Variants {
+        model: Object.keys(Pickers.providers)
 
         CenteredPicker {
-            provider: Pickers.provider
+            required property string modelData
+            kind: modelData
         }
     }
 }

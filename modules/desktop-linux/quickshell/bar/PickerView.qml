@@ -1,11 +1,11 @@
 import QtQuick
-import Quickshell
 import Quickshell.Widgets
 import "Fuzzy.js" as Fuzzy
 
 // Fuzzy-searchable list for a picker provider.
 // A provider has prompt, glyph, items, and activate(item).
 // Each item has label and optionally detail, search, icon, glyph, selected, and weight.
+// icon is an image URL, and glyph a character shown in its place.
 Rectangle {
     id: root
 
@@ -14,30 +14,59 @@ Rectangle {
     readonly property int maxRows: 10
 
     property string query: ""
-    property int current: 0
+    // The matching items, best first.
     readonly property var results: Fuzzy.filter(provider?.items ?? [], query)
+    // Index in results of the selected item, and of the item in the top row.
+    property int current: 0
+    property int first: 0
+    // Wheel movement not yet turned into whole rows.
+    property real wheelRows: 0
 
     signal closeRequested
 
+    onResultsChanged: rewind()
+
+    // Selects a result, scrolling just far enough to show it.
+    function select(index) {
+        current = index;
+        first = Math.max(Math.min(first, index), index - maxRows + 1);
+    }
+
     // Start on the selected item, such as the active sink, until the user types.
-    // ListView resets its index when the model changes, so set it after that.
-    // A Timer, unlike Qt.callLater, dies with the view when a picker closes.
-    onResultsChanged: resetCurrent.restart()
-    onCurrentChanged: list.currentIndex = current
+    function rewind() {
+        first = 0;
+        select(query === "" ? Math.max(0, results.findIndex(item => item.selected)) : 0);
+    }
 
     function accept() {
-        const result = results[current];
-        if (!result)
+        const item = results[current];
+        if (!item)
             return;
-        // Closing clears provider, so hold on to it.
+        // Closing may clear provider, so hold on to it.
         const target = provider;
         closeRequested();
-        target.activate(result.item);
+        target.activate(item);
     }
 
     function move(delta) {
         if (results.length > 0)
-            current = (current + delta + results.length) % results.length;
+            select((current + delta + results.length) % results.length);
+    }
+
+    // One wheel notch, an angle of 120, scrolls three rows.
+    // A touchpad sends smaller angles and scrolls in proportion.
+    function scroll(angle) {
+        wheelRows -= angle / 40;
+        const rows = Math.trunc(wheelRows);
+        wheelRows -= rows;
+        first = Math.max(0, Math.min(first + rows, results.length - maxRows));
+    }
+
+    // Returns the view to its just-opened state.
+    function reset() {
+        input.clear();
+        input.forceActiveFocus();
+        rewind();
     }
 
     implicitWidth: 560
@@ -49,15 +78,6 @@ Rectangle {
     radius: 12
 
     Component.onCompleted: input.forceActiveFocus()
-
-    Timer {
-        id: resetCurrent
-        interval: 0
-        onTriggered: {
-            root.current = root.query === "" ? Math.max(0, root.results.findIndex(r => r.item.selected)) : 0;
-            list.currentIndex = root.current;
-        }
-    }
 
     Item {
         id: header
@@ -133,7 +153,9 @@ Rectangle {
         color: Theme.surface0
     }
 
-    ListView {
+    // The rows are created once and rebound to the results they show.
+    // Typing then costs no more than updating the visible rows.
+    Item {
         id: list
         anchors.top: rule.bottom
         anchors.topMargin: 6
@@ -141,11 +163,12 @@ Rectangle {
         width: parent.width - 16
         height: Math.max(1, Math.min(root.provider?.items.length ?? 0, root.maxRows)) * root.rowHeight
         clip: true
-        model: root.results
-        boundsBehavior: Flickable.StopAtBounds
-        highlightMoveDuration: 0
-        highlight: Rectangle {
+
+        Rectangle {
+            y: (root.current - root.first) * root.rowHeight
             width: list.width
+            height: root.rowHeight
+            visible: root.results.length > 0
             color: Theme.surface0
             radius: 8
 
@@ -159,90 +182,98 @@ Rectangle {
             }
         }
 
-        delegate: Item {
-            id: row
-            required property var modelData
-            required property int index
-            readonly property var item: modelData.item
+        Repeater {
+            model: root.maxRows
 
-            width: list.width
-            height: root.rowHeight
+            Item {
+                id: row
+                required property int index
+                readonly property int resultIndex: root.first + index
+                readonly property var item: root.results[resultIndex] ?? null
 
-            // Items with an icon field fall back to a generic glyph
-            // when the icon theme lacks it, so labels stay aligned.
-            readonly property string iconSource: row.item.icon ? Quickshell.iconPath(row.item.icon, true) : ""
-            readonly property string glyph: row.item.glyph ?? (row.item.icon !== undefined ? "\uf2d0" : "")
+                y: index * root.rowHeight
+                width: list.width
+                height: root.rowHeight
+                visible: item !== null
 
-            IconImage {
-                id: icon
-                x: 12
-                anchors.verticalCenter: parent.verticalCenter
-                implicitSize: 22
-                visible: row.iconSource !== ""
-                source: row.iconSource
-            }
+                // Items with an icon field fall back to a generic glyph
+                // when they have no image, so labels stay aligned.
+                readonly property string glyph: item?.glyph ?? (item?.icon !== undefined ? "\uf2d0" : "")
 
-            Text {
-                id: rowGlyph
-                x: 12
-                width: 22
-                anchors.verticalCenter: parent.verticalCenter
-                visible: !icon.visible && row.glyph !== ""
-                horizontalAlignment: Text.AlignHCenter
-                text: row.glyph
-                color: row.index === root.current ? Theme.accent : Theme.subtext0
-                font.family: Theme.font
-                font.pixelSize: 16
-            }
-
-            Row {
-                anchors.left: parent.left
-                anchors.leftMargin: icon.visible || rowGlyph.visible ? 46 : 14
-                anchors.right: check.left
-                anchors.rightMargin: 8
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 10
-
-                Text {
-                    id: label
-                    width: Math.min(implicitWidth, parent.width)
-                    elide: Text.ElideRight
-                    textFormat: Text.StyledText
-                    text: Fuzzy.highlight(row.item.label, row.modelData.positions, Theme.accent, Theme.subtext0)
-                    color: Theme.text
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fontSize + 1
+                IconImage {
+                    id: icon
+                    x: 12
+                    anchors.verticalCenter: parent.verticalCenter
+                    implicitSize: 22
+                    // Decode off the UI thread, so a row never waits on its image.
+                    asynchronous: true
+                    source: row.item?.icon ?? ""
                 }
 
                 Text {
-                    width: parent.width - label.width - parent.spacing
-                    anchors.baseline: label.baseline
-                    visible: !!row.item.detail && width > 40
-                    elide: Text.ElideRight
-                    text: row.item.detail ?? ""
-                    color: Theme.overlay1
+                    id: rowGlyph
+                    x: 12
+                    width: 22
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: row.glyph !== "" && (icon.status === Image.Null || icon.status === Image.Error)
+                    horizontalAlignment: Text.AlignHCenter
+                    text: row.glyph
+                    color: row.resultIndex === root.current ? Theme.accent : Theme.subtext0
                     font.family: Theme.font
-                    font.pixelSize: Theme.fontSize - 1
+                    font.pixelSize: 16
                 }
-            }
 
-            Text {
-                id: check
-                anchors.right: parent.right
-                anchors.rightMargin: 12
-                anchors.verticalCenter: parent.verticalCenter
-                text: row.item.selected ? "\uf00c" : ""
-                color: Theme.green
-                font.family: Theme.font
-                font.pixelSize: 14
-            }
+                Row {
+                    anchors.left: parent.left
+                    anchors.leftMargin: row.glyph !== "" ? 46 : 14
+                    anchors.right: check.left
+                    anchors.rightMargin: 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 10
 
-            MouseArea {
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onPositionChanged: root.current = row.index
-                onClicked: root.accept()
+                    Text {
+                        id: label
+                        readonly property string plain: row.item?.label ?? ""
+                        width: Math.min(implicitWidth, parent.width)
+                        elide: Text.ElideRight
+                        textFormat: Text.StyledText
+                        text: Fuzzy.highlight(plain, Fuzzy.positions(root.query, plain), Theme.accent, Theme.subtext0)
+                        color: Theme.text
+                        font.family: Theme.font
+                        font.pixelSize: Theme.fontSize + 1
+                    }
+
+                    Text {
+                        width: parent.width - label.width - parent.spacing
+                        anchors.baseline: label.baseline
+                        visible: text !== "" && width > 40
+                        elide: Text.ElideRight
+                        text: row.item?.detail ?? ""
+                        color: Theme.overlay1
+                        font.family: Theme.font
+                        font.pixelSize: Theme.fontSize - 1
+                    }
+                }
+
+                Text {
+                    id: check
+                    anchors.right: parent.right
+                    anchors.rightMargin: 12
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: row.item?.selected ? "\uf00c" : ""
+                    color: Theme.green
+                    font.family: Theme.font
+                    font.pixelSize: 14
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onPositionChanged: root.current = row.resultIndex
+                    onClicked: root.accept()
+                    onWheel: wheel => root.scroll(wheel.angleDelta.y)
+                }
             }
         }
 

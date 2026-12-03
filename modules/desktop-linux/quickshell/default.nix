@@ -33,11 +33,21 @@
         '';
       };
 
+      iconPaths = pkgs.writeShellApplication {
+        name = "bar-icon-paths";
+        runtimeInputs = [ pkgs.nushell ];
+        text = ''
+          exec nu ${./icon-paths.nu}
+        '';
+      };
+
       bar = pkgs.runCommand "quickshell-bar" { } ''
         cp -r ${./bar} $out
         chmod -R u+w $out
         substituteInPlace $out/Tailscale.qml \
           --replace-fail "@tailscaleStatus@" "${lib.getExe tailscaleStatus}"
+        substituteInPlace $out/IconPaths.qml \
+          --replace-fail "@iconPaths@" "${lib.getExe iconPaths}"
         substituteInPlace $out/EmojiProvider.qml \
           --replace-fail "@emojiTest@" "${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt" \
           --replace-fail "@wtype@" "${lib.getExe pkgs.wtype}"

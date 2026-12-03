@@ -21,9 +21,11 @@ local function bind_exec(keys, command, opts)
 	bind(keys, hl.dsp.exec_cmd(command), opts)
 end
 
--- Opens a Quickshell picker centered on the focused monitor.
+-- Toggles a Quickshell picker centered on the focused monitor.
+-- A global shortcut reaches the running shell directly,
+-- where a command would first have to start a process.
 local function picker(kind)
-	return "qs -c bar ipc call picker toggle " .. kind
+	return hl.dsp.global("quickshell:picker-" .. kind)
 end
 
 local function workspace_is_empty(workspace)
@@ -54,7 +56,7 @@ local function open_launcher_on_empty_desktop()
 	end
 
 	if workspace_is_empty(monitor.active_workspace) and workspace_is_empty(monitor.active_special_workspace) then
-		hl.dispatch(hl.dsp.exec_cmd(picker("apps")))
+		hl.dispatch(picker("apps"))
 	end
 end
 
@@ -74,7 +76,7 @@ bind(mod .. " + D", hl.dsp.exec_cmd("discord", { workspace = "9" }))
 bind_exec(mod .. " + Z", defaults.editor)
 bind_exec(mod .. " + N", defaults.editor .. " " .. defaults.home .. "/nixconf")
 if generated.gaming then
-	bind_exec(mod .. " + G", picker("games"))
+	bind(mod .. " + G", picker("games"))
 end
 if generated.gameMode then
 	bind_exec(mod .. " + SHIFT + G", "game-mode")
@@ -85,7 +87,7 @@ hl.bind(mod .. " + SUPER_L", function()
 end, { non_consuming = true })
 hl.bind(mod .. " + SUPER_L", function()
 	if launcher_armed then
-		hl.dispatch(hl.dsp.exec_cmd(picker("apps")))
+		hl.dispatch(picker("apps"))
 	end
 	launcher_armed = false
 end, { release = true })
@@ -97,8 +99,8 @@ hl.define_submap("launcher-guard", function()
 end)
 
 hl.bind("mouse:273", open_launcher_on_empty_desktop, { click = true, non_consuming = true })
-bind_exec(mod .. " + V", picker("clipboard"))
-bind_exec(mod .. " + SLASH", picker("emoji"))
+bind(mod .. " + V", picker("clipboard"))
+bind(mod .. " + SLASH", picker("emoji"))
 
 bind_exec(mod .. " + COMMA", "playerctl previous")
 bind_exec(mod .. " + PERIOD", "playerctl next")
@@ -108,7 +110,7 @@ bind(mod .. " + W", hl.dsp.window.close())
 bind(mod .. " + SHIFT + W", hl.dsp.window.close())
 bind(mod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 bind(mod .. " + SHIFT + M", hl.dsp.window.fullscreen())
-bind_exec(mod .. " + M", picker("monitors"))
+bind(mod .. " + M", picker("monitors"))
 
 bind(mod .. " + left", hl.dsp.focus({ direction = "left" }))
 bind(mod .. " + H", hl.dsp.focus({ direction = "left" }))

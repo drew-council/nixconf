@@ -13,10 +13,6 @@ Scope {
         return entry.id.endsWith(".desktop") ? entry.id : `${entry.id}.desktop`;
     }
 
-    function count(entry) {
-        return launches[key(entry)] ?? 0;
-    }
-
     function record(entry) {
         const k = key(entry);
         launches = Object.assign({}, launches, {

@@ -403,7 +403,7 @@
         "type": "github"
       }
     },
-    "gh-stack-tui": {
+    "gh-tuis": {
       "inputs": {
         "flake-utils": "flake-utils_4",
         "nixpkgs": [
@@ -417,16 +417,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796138639,
-        "narHash": "sha256-EHYr0RaMfbX2TxEHSBF/NScTmYoHfeyjBbSe9IfxgPk=",
+        "lastModified": 1796671643,
+        "narHash": "sha256-suT4BxBoJXMFNCtoRja/eiKFqB7Tjitz5Xya4ewxNrA=",
         "owner": "drew-council",
-        "repo": "gh-stack-tui",
-        "rev": "7bef5360dbe796428dfde84c6d85b8201cf69ec8",
+        "repo": "gh-tuis",
+        "rev": "277df62fdc57cec62f86cb3943073e1308764678",
         "type": "github"
       },
       "original": {
         "owner": "drew-council",
-        "repo": "gh-stack-tui",
+        "repo": "gh-tuis",
         "type": "github"
       }
     },
@@ -745,7 +745,7 @@
         "flake-parts": "flake-parts",
         "gchat-desktop": "gchat-desktop",
         "gh-stack": "gh-stack",
-        "gh-stack-tui": "gh-stack-tui",
+        "gh-tuis": "gh-tuis",
         "helium-browser": "helium-browser",
         "home-manager": "home-manager",
         "import-tree": "import-tree",

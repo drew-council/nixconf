@@ -74,8 +74,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    gh-stack-tui = {
-      url = "github:drew-council/gh-stack-tui";
+    gh-tuis = {
+      url = "github:drew-council/gh-tuis";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.topiary-nushell.follows = "topiary-nushell";
       inputs.treefmt-nix.follows = "treefmt-nix";

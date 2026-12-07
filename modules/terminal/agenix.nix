@@ -36,12 +36,12 @@
             template=$(mktemp)
             trap 'rm -f "$template"' EXIT
             age-keygen -pq 2>/dev/null | grep '^AGE-SECRET-KEY' |
-              jq -R '{title: "agenix", category: "PASSWORD", fields: [{id: "identity", label: "identity", type: "CONCEALED", value: .}]}' >"$template"
+              jq -R '{title: "agenix", category: "PASSWORD", fields: [{id: "password", label: "password", purpose: "PASSWORD", type: "CONCEALED", value: .}]}' >"$template"
             op_ item create --vault opnix --template "$template" >/dev/null
           fi
 
           if [ ! -e "$key" ]; then
-            (umask 077 && mkdir -p "$(dirname "$key")" && op_ read --out-file "$key" "op://opnix/agenix/identity" >/dev/null)
+            (umask 077 && mkdir -p "$(dirname "$key")" && op_ read --out-file "$key" "op://opnix/agenix/password" >/dev/null)
           fi
           age-keygen -y "$key"
         '';

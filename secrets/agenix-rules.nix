@@ -1,23 +1,14 @@
 # Recipients for each agenix secret.
-# The keys are the per-machine `~/.ssh/id_ed25519_git` public keys
-# (modules/terminal/git.nix); print one with `cat ~/.ssh/id_ed25519_git.pub`.
-# A host MUST be listed for every secret its configuration declares,
-# or its agenix user service fails.
+# Every host shares one post-quantum identity (modules/terminal/agenix.nix);
+# print its public key with `agenix-identity`.
 # After changing a recipient list, run `agenix -r` in this directory
 # on a machine that can already decrypt, then commit the re-encrypted files.
 let
-  igneous = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAEDHqOXNAQurrWBQG80oOwYmTc6eSmfSE2FLStraFw4";
-  macos = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGsgeyPDvT0rQurNbO2cGmr9ayITEWzOAt9rwLA48wzL";
-  theseus = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA1VtwhTILKCntPpjcOsJxMXrOdD7baX3fICtbNYT9G0";
-
+  shared = "age1pq1d592v9y4tnwae30tuyzglfwx3d92jfqer70xpq4ar20q9uvawsdjd2zj3dedjmh6dq7t75pgkprsgwq4z7ulc442z5af3x6j2cskdy74x7ffwnsswk7c7sd9n3xy0q0sgqy39jzj59cpvcjr5c5ufevttjay28d9ws3z97u2kyvx2cnxk9dv3stevj3m74s79wys7zerzsjas9la2jmuq62yega2ysh806d0h8nkxy73rev7tmvjd4tpgc8p8g50v99ggaulqruktxdtgdm2yyjp0p9kmtp67azn0yw89t0wv74ejgmtrwm9m9uer6zpscjcj6wcj678e46l0wdpghq9fry79ykzxs26davdflwpp0rvfr36599pusptlekzsfq4s9qysclu2e68agxl2vsrlnjhdvugq5ywr9fxdgvfsv5gdmazv9hv2pd2ygxuxcddmxc0yxut2apsd64js06rg3na7cthptrjvfmxhvgc2qqxurppajsxqcqxmc8h23tj9wj99wtvs9jrlp6e8mlesp4kwmd9x4gdcdxxa462px98yyaagq2dz5tm8dejr2crmqdmc7zshwrzqw7uvs3rdt38u06pt452cxjgf2fp6c6df3wf9zwexaj3hyvll89y96z2guqnz3ln35n29zjkrw9pqxeqc8rf74pxdjhachw3jg88t4gc9ewvgpchsnvjk6tdgz6y3yjjaj9ulf0ft7ypc7q9kxxawyupvtae4rhjpv6vzuszk2u22p53wv9v96n8q3qfhfqhxdlfl4clhnmt3mzc5mmvj3unkkajm5jyceaxykmt893jrpa0ld2ejxylmzp8m6juh5ljc3uy5ny2dz5z38ejdedhxy35pywacjvfzjkr8222ud7c0acfh8q9tgh0mn9f5vm5l4q5ts9kgqlvzgrvvq48mp5382avpw7enrqvwfdsgyjqzxupucnus42lxwv2eqgeu3c8chgzv70zw2ncfw2308zt34s3de79uxqgy0dlt2nykczyp2jve8ffmrjq5qdn2jnljkcv3up4ukertn6et8qfwvxhu89kg7f9m5zcdusz6zqngtn2nryvjkwdqh2674hvs9vaz5kd8w2tlv90hz4y256s8vkcfnlh8przl336vgrgywnm53uex8tlnn8fypzus9a9gxnys2h3jauaksgt77gwgaa6674mfjcscx6d79cr4funlxx2fx4ux3jf42hdegtwfdr06l9v4t5rp356gvdemzfpep3jv3gug7arr53fh3zxpznjkrxsf7y6d7lp5rtjnrjvsesjwayqycecthn95h42g8zlmsvdce4hn2xfvew8ssr2wqazy623vf7pzd93yj23wzsyk6s9rvlumym9q3njkakgpq99r2e8kfnycj59kdgf70y3n9xrctkszvszx3vum29rw7k2x53xcwzgc7emns2e6dt9mage23dx57grn9s0vfk97dfhc99zcpdxgundrwv7nan95kpxmdtfkw68rt0ljwp6k7zpc7g6fhn84njrqwkqf2gxpxkg6emfqum658vf802gs2c0nz72w56yvhexnywkdg9mujp33jkrr8nkwvteees45nan7ed4dxkdar7r4magghndswcj5f39s76fht3g8xn8evayp2jacqfvl6vpjjqqwy53rjyyp3mpmjqc5kv79m6ux0vgtnf80dasyqy6kc6e6cn63r48ndhtc78k589atqc8d593wdc8hs04xyx25wneh55ugz4hqjtejf96tfz7yfsxjzr9lnan7e4k20r9sedmucxax4rv2nj8eaas4lu8nvxfqs772uyu93lfdah4dys7fc0xlwrvqg34r00665q8fn9sgktserac4s4gqnsg2uehd07krd230465qhugys0fqm7xsg7zv4cr7pcv3qjc0qymw7mu";
 in
 {
   # Hosts with `my.nixCache.push`.
-  "niks3-token.age".publicKeys = [ igneous ];
+  "niks3-token.age".publicKeys = [ shared ];
   # Hosts with the `voxtype` feature.
-  "voxtype-openai.age".publicKeys = [
-    igneous
-    macos
-    theseus
-  ];
+  "voxtype-openai.age".publicKeys = [ shared ];
 }

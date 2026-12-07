@@ -19,6 +19,10 @@
     {
       "provider": "antigravity",
       "model": "gemini-4-neon"
+    },
+    {
+      "provider": "pi",
+      "model": "google-vertex/gemini-4-neon"
     }
   ],
   "providerModelPreferences": {
@@ -42,10 +46,7 @@
         "claude-bridge/claude-sonnet-5",
         "claude-bridge/claude-haiku-5-5",
         "fireworks/accounts/fireworks/models/deepseek-v4p1-flash-1017",
-        "google-vertex/gemini-4-argon",
-        "google-vertex/gemini-4-carbon",
-        "google-vertex/gemini-4-hydrogen",
-        "google-vertex/gemini-4-neon"
+        "google-vertex/gemini-4-argon"
       ],
       "modelOrder": []
     },
@@ -115,8 +116,6 @@
     ]
   },
   "defaultRuntimeMode": "auto",
-  "defaultTheme": "catppuccin-mocha-t3",
-  "defaultThemeSetAt": "2026-11-29T19:05:53.000Z",
   "projectSettingsOverrides": {
     "github.com/sheerhealth/sheer": {
       "defaultThreadEnvMode": "worktree",
@@ -141,6 +140,8 @@
   "compactIdleThreads": true,
   "idleCompaction": "beforeCacheExpires",
   "linkedEnvironmentsEnabled": true,
+  "defaultTheme": "catppuccin-mocha-t3",
+  "defaultThemeSetAt": "2026-11-29T19:05:53.000Z",
   "defaultThreadEnvMode": "local",
   "branchNamePrefix": "drew",
   "pullRequestMergeMethod": "squash",
@@ -171,7 +172,7 @@
     },
     "antigravity": {
       "driver": "antigravity",
-      "enabled": true,
+      "enabled": false,
       "config": {
         "authMethod": "agent-platform",
         "gcpProject": "optimum-nebula-375615",

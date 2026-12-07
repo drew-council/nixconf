@@ -11,7 +11,8 @@ local systemd_env = table.concat({
 
 local startup_commands = {
 	generated.commands.kwalletInit,
-	"qs -c bar",
+	-- The journal keeps the shell's log, which otherwise dies with the session.
+	"systemd-cat --identifier=quickshell qs -c bar --no-color",
 	"wl-paste --type text --watch cliphist store",
 	"wl-paste --type image --watch cliphist store",
 	"udiskie",

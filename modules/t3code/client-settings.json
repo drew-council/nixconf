@@ -4,7 +4,7 @@
   "diffColorScheme": "red-green",
   "chatWidth": "comfortable",
   "effortDisplay": "label",
-  "loadBalancingEnabled": true,
+  "loadBalancingEnabled": false,
   "loadBalancingWeights": {
     "cd34e0eb-a6c9-41bc-aa1e-15023e8bad36": 100,
     "0802c36e-a894-4b61-9c81-456add7b52f6": 25
@@ -78,6 +78,21 @@
   "voiceMicrophones": [
     {
       "kind": "default"
+    },
+    {
+      "kind": "device",
+      "deviceId": "3842f4b7d04a9bea694b3b6046fe025bc3fadc4f418b48febfb7551f5e7d1af2",
+      "label": "Saramonic GM18CU (0002:0005)"
+    },
+    {
+      "kind": "device",
+      "deviceId": "095cd9659f7acf30244fa5a792d1a25982d0a20b740e817fac7acc0ffb3a94ae",
+      "label": "Bose QC Ultra Headphones (Bluetooth)"
+    },
+    {
+      "kind": "device",
+      "deviceId": "61ac480c847eec84ce36d0ca655b810833c57582c67670f18e46f1369e139f89",
+      "label": "MacBook Pro Microphone (Built-in)"
     },
     {
       "kind": "device",

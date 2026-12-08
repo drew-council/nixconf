@@ -17,10 +17,6 @@
       "model": "fireworks/accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast"
     },
     {
-      "provider": "antigravity",
-      "model": "gemini-4-neon"
-    },
-    {
       "provider": "pi",
       "model": "google-vertex/gemini-4-neon"
     }
@@ -174,6 +170,7 @@
       "driver": "antigravity",
       "enabled": false,
       "config": {
+        "binaryPath": "agy",
         "authMethod": "agent-platform",
         "gcpProject": "optimum-nebula-375615",
         "gcpLocation": "global"

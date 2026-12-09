@@ -953,11 +953,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796156626,
-        "narHash": "sha256-lg3dTrcEWShtpFfQb7cL4/IxI22DjEM9DV577UlrO+o=",
+        "lastModified": 1796831519,
+        "narHash": "sha256-RvTwn/ei1ztZYCwR7Bo1OpytzLKV1vp/pit6BJ3XpZE=",
         "owner": "drew-council",
         "repo": "t3code",
-        "rev": "f9f4ee64932ab451ea905bfc9e68ea372a2f970b",
+        "rev": "a34b832f1ea569eab361d7eea430c90342f2d20d",
         "type": "github"
       },
       "original": {

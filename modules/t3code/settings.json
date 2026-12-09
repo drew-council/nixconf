@@ -111,7 +111,7 @@
       }
     ]
   },
-  "defaultRuntimeMode": "auto",
+  "defaultRuntimeMode": "full-access",
   "projectSettingsOverrides": {
     "github.com/sheerhealth/sheer": {
       "defaultThreadEnvMode": "worktree",

@@ -133,6 +133,8 @@
     }
   },
   "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "githubStarPromptDismissed": true,
   "compactIdleThreads": true,
   "idleCompaction": "beforeCacheExpires",
   "linkedEnvironmentsEnabled": true,
@@ -173,7 +175,7 @@
         "binaryPath": "agy",
         "authMethod": "oauth-business",
         "gcpProject": "symbolic-yeti-516517-g9",
-        "gcpLocation": "global"
+        "gcpLocation": "us"
       }
     }
   }

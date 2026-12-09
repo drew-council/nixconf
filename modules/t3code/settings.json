@@ -168,11 +168,11 @@
     },
     "antigravity": {
       "driver": "antigravity",
-      "enabled": false,
+      "enabled": true,
       "config": {
         "binaryPath": "agy",
-        "authMethod": "agent-platform",
-        "gcpProject": "optimum-nebula-375615",
+        "authMethod": "oauth-business",
+        "gcpProject": "symbolic-yeti-516517-g9",
         "gcpLocation": "global"
       }
     }

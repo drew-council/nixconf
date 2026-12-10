@@ -36,9 +36,30 @@
     }
   },
   "agent": {
+    "sandbox_permissions": {
+      "network_hosts": [
+        "raw.githubusercontent.com",
+        "repology.org",
+        "github.com",
+        "en.wikipedia.org",
+        "shopify.engineering",
+        "blog.replit.com",
+        "replit.com",
+        "nixos.org",
+        "wiki.nixos.org",
+        "determinate.systems"
+      ]
+    },
     "tool_permissions": {
       "tools": {
+        "delete_path": {
+          "default": "allow"
+        },
+        "fetch": {
+          "default": "allow"
+        },
         "terminal": {
+          "default": "allow",
           "always_allow": [
             {
               "pattern": "^python\\b"
@@ -55,16 +76,16 @@
         "enable_thinking": false
       }
     ],
-    "default_profile": "ask",
+    "default_profile": "write",
     "inline_assistant_model": {
       "provider": "zed.dev",
       "model": "gpt-5.5"
     },
     "default_model": {
-      "effort": "medium",
+      "effort": "high",
       "enable_thinking": true,
-      "provider": "openai-subscribed",
-      "model": "gpt-6.2-sol"
+      "provider": "copilot_chat",
+      "model": "gemini-4-neon"
     }
   },
 

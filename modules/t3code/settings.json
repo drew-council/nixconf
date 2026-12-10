@@ -17,8 +17,12 @@
       "model": "fireworks/accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast"
     },
     {
-      "provider": "pi",
-      "model": "google-vertex/gemini-4-neon"
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
     }
   ],
   "providerModelPreferences": {
@@ -103,7 +107,8 @@
         "gemini-3.1-pro-low-thinking",
         "gemini-3.1-flash-lite-preview",
         "gemini-3-flash-preview",
-        "gemini-pro-orchestrator"
+        "gemini-pro-orchestrator",
+        "gemini-3.1-pro"
       ],
       "modelOrder": []
     }
@@ -174,16 +179,19 @@
           "sensitive": false
         }
       ],
-      "enabled": true
+      "enabled": true,
+      "usageAccess": "allowed"
     },
     "codex": {
       "driver": "codex",
-      "enabled": true
+      "enabled": true,
+      "usageAccess": "allowed"
     },
     "pi": {
       "driver": "pi",
       "displayName": "Pi",
       "enabled": true,
+      "usageAccess": "allowed",
       "config": {
         "launchArgs": "--model google-vertex/gemini-4-argon --thinking high",
         "autoUsesExtensionReview": true
@@ -192,6 +200,7 @@
     "antigravity": {
       "driver": "antigravity",
       "enabled": true,
+      "usageAccess": "allowed",
       "config": {
         "binaryPath": "agy",
         "authMethod": "oauth-business",

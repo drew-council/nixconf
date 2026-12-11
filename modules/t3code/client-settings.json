@@ -76,9 +76,9 @@
     "top": [
       "projectIcon",
       "projectName",
-      "spacer",
       "issues",
       "pullRequest",
+      "spacer",
       "time"
     ],
     "middle": [

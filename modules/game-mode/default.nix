@@ -21,7 +21,17 @@
       tty = "tty${toString vt}";
       # gamescope writes each screenshot to a path Steam picks under /tmp, so
       # Steam MUST see the host's /tmp to read it back.
-      steam = config.programs.steam.package.override { privateTmp = false; };
+      #
+      # extest (programs.steam.extest) MUST NOT be preloaded here.
+      # It turns Steam Input's XTest calls into uinput events,
+      # and looks up the screen size over Wayland on the first call.
+      # gamescope gives Steam no Wayland socket, so that lookup panics
+      # and aborts the Steam client mid-game.
+      # gamescope's Xwayland handles XTest without it.
+      steam = config.programs.steam.package.override (prev: {
+        privateTmp = false;
+        extraEnv = removeAttrs (prev.extraEnv or { }) [ "LD_PRELOAD" ];
+      });
 
       gamescopeArgs = [
         "--prefer-output"

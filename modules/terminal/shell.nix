@@ -104,6 +104,10 @@ in
         direnv = {
           enable = true;
           nix-direnv.enable = true;
+          config.whitelist.prefix = [
+            "${config.home.homeDirectory}/work/sheer"
+            config.my.user.flakePath
+          ];
 
           enableBashIntegration = false;
           enableZshIntegration = true;

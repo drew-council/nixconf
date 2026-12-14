@@ -9,6 +9,7 @@ wrap = true
 cursor_line = true
 transparent_background = true
 scroll_offset = 5
+advance_on_reviewed = true # r and R move on to the next unreviewed file or hunk
 no_update_check = false
 review_watch_interval_ms = 1000
 backend = "libgit2"
@@ -23,6 +24,10 @@ comment_types = [
 
 [forge]
 comment_type_prefix = true
+
+[keys.normal]
+"<leader>S" = "submit"
+"<leader>o" = "open-url"
 
 # AI review order + overview for PRs. tuicr pipes a JSON request (instructions,
 # PR metadata, patches) to this command and reads a JSON guide from its stdout.

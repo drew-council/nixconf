@@ -1,4 +1,4 @@
-# OmniWM owns settings.toml: its Settings window and schema migrations rewrite
+# OmniWM owns settings.luau: its Settings window and schema migrations rewrite
 # the file in place, following symlinks. A live link lets those writes land in
 # this repo for review. OmniWM strips comments on rewrite, so the reasoning
 # behind the non-default values lives here:
@@ -24,7 +24,7 @@ in
     {
       programs.omniwm.enable = true;
 
-      xdg.configFile."omniwm/settings.toml".source = liveLink config ./settings.toml;
+      xdg.configFile."omniwm/settings.luau".source = liveLink config ./settings.luau;
 
       # Without a ProcessType, launchd throttles the agent as background work
       # (scheduling priority 20 vs 46+ for apps), so OmniWM stalls under load.

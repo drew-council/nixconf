@@ -746,11 +746,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797432917,
-        "narHash": "sha256-S3vZ+eXwVzs1zkw5INgqpatYky4gko1/8YriCtmVa20=",
+        "lastModified": 1797437152,
+        "narHash": "sha256-VXRv6e3DGiGGn0Kuto/F2ULMvZFQiiXcg60bJIXwZYM=",
         "owner": "drew-council",
         "repo": "nu-step",
-        "rev": "a5a2962468c70625a5f6325a227f13b635a65211",
+        "rev": "967f44f5fab766ca88e95aa48be0672615388815",
         "type": "github"
       },
       "original": {

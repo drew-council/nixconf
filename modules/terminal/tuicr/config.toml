@@ -2,6 +2,7 @@ theme = "catppuccin-mocha"
 diff_view = "unified"
 ignore_whitespace = false
 show_file_list = true
+show_commits = false
 mouse = true
 comment_vim = true # want my comment editing to be in vim mode
 comment_tab_width = 4
@@ -28,6 +29,11 @@ comment_type_prefix = true
 [keys.normal]
 "<leader>S" = "submit"
 "<leader>o" = "open-url"
+"<leader>s" = "none"
+"<leader>sc" = "submit-comment"
+"<leader>sa" = "submit-approve"
+"<leader>sr" = "submit-request-changes"
+"<leader>sd" = "submit-draft"
 
 # AI review order + overview for PRs. tuicr pipes a JSON request (instructions,
 # PR metadata, patches) to this command and reads a JSON guide from its stdout.

@@ -52,6 +52,7 @@
         tdx # markdown todo manager
         inputs.gh-tuis.packages.${pkgs.stdenv.hostPlatform.system}.ghst # stacked PR TUI
         inputs.gh-tuis.packages.${pkgs.stdenv.hostPlatform.system}.ghrv # review queue TUI
+        inputs.nu-step.packages.${pkgs.stdenv.hostPlatform.system}.default # run Nushell scripts with per-command approval
         linear-cli # Linear issue tracker CLI
         ntn # Notion CLI
         secretspec # declarative secrets

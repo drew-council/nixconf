@@ -434,11 +434,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796671643,
-        "narHash": "sha256-suT4BxBoJXMFNCtoRja/eiKFqB7Tjitz5Xya4ewxNrA=",
+        "lastModified": 1797524650,
+        "narHash": "sha256-5dqt+oQBCcyyTdl6mchrrJGQ858TQHDYKlDC1cuBbzU=",
         "owner": "drew-council",
         "repo": "gh-tuis",
-        "rev": "277df62fdc57cec62f86cb3943073e1308764678",
+        "rev": "0e52754c613dd855f6df89fe3686841b1081c121",
         "type": "github"
       },
       "original": {

@@ -38,6 +38,14 @@
             IdentityAgent = identityAgent;
           };
 
+          # T3 Code opens remote editors at the MagicDNS name, so match it too.
+          "devbox-drew devbox-drew.*" = {
+            User = config.my.user.name;
+            IdentityFile = "${publicKeyFile "devbox" config.my.user.sshPublicKey}";
+            IdentitiesOnly = true;
+            IdentityAgent = identityAgent;
+          };
+
           "*".IdentityAgent = identityAgent;
         };
       };
@@ -49,7 +57,7 @@
           {
             "ssh-keys" = map (item: { inherit item; }) [
               "tf64ipw7poybpzazfzz3geyefu" # personal github
-              "av5h4r2kyfwueck7e7jq7gw5cu" # hetzner
+              "av5h4r2kyfwueck7e7jq7gw5cu" # drew ssh
               "3g5n4a5cc53mljbipupfcmr2zu" # xps
             ];
           };

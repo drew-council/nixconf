@@ -113,6 +113,13 @@
           uid = 1000;
           openssh.authorizedKeys.keys = [ config.my.user.sshPublicKey ];
         };
+        # OS Login denies every account Google does not know, including local ones.
+        # Local users skip its two account rules.
+        security.pam.services.sshd.rules.account.local_user = {
+          order = config.security.pam.services.sshd.rules.account.oslogin_login.order - 10;
+          control = "[success=2 default=ignore]";
+          modulePath = "${pkgs.linux-pam}/lib/security/pam_localuser.so";
+        };
         # OS Login, which keeps `gcloud compute ssh` working, grants sudo through an
         # #includedir that sudo-rs can't parse; use sudo here. The user has no
         # password, and agents run sudo unattended.

@@ -1,5 +1,28 @@
 { inputs, ... }:
+let
+  # The system profile, reachable without /run.
+  sw = "/etc/current-system-sw";
+in
 {
+  # agy runs agent commands in a namespace sandbox that mounts /etc and /nix/store
+  # but not /run, so /run/current-system/sw is gone inside it.
+  # That drops every system-only tool (grep, sed, find, ...) from PATH,
+  # and nix-ld cannot find its loader, so downloaded binaries like Bazel fail.
+  # Expose the same profile under /etc, which switches atomically like /run does.
+  flake.modules.nixos.work =
+    { config, lib, ... }:
+    {
+      environment.etc."current-system-sw".source = config.system.path;
+
+      # Last, so normal sessions still resolve through /run/current-system/sw.
+      environment.profiles = lib.mkOrder 1600 [ sw ];
+
+      environment.sessionVariables = lib.mkIf config.programs.nix-ld.enable {
+        NIX_LD = lib.mkForce "${sw}/share/nix-ld/lib/ld.so";
+        NIX_LD_LIBRARY_PATH = lib.mkForce "${sw}/share/nix-ld/lib";
+      };
+    };
+
   flake.modules.homeManager.work =
     { lib, pkgs, ... }:
     let

@@ -13,37 +13,52 @@ def check-flake [] {
   }
 }
 
-def main [--no-push] {
-  check-flake
-
-  nix flake update
+def commit-lock [message: string no_push: bool] {
   git add flake.lock
-  git commit -m "chore: update flake.lock"
+  git commit -m $message
 
   if (not $no_push) {
     git push
   }
 }
 
-def "main select" [] {
+# Update all flake inputs, then commit and push flake.lock.
+#
+# Must be run from the directory containing flake.nix.
+@example "update all inputs and push" { flakeup }
+@example "update all inputs without pushing" { flakeup --no-push }
+def main [
+  --no-push # Commit without pushing
+] {
+  check-flake
+  nix flake update
+  commit-lock "chore: update flake.lock" $no_push
+}
+
+# Fuzzy-pick flake inputs to update, then commit and push flake.lock.
+#
+# A single input is committed as `<input>: update flake.lock input`.
+@example "pick inputs and push" { flakeup select }
+@example "pick inputs without pushing" { flakeup select --no-push }
+def "main select" [
+  --no-push # Commit without pushing
+] {
   check-flake
 
-  let metadata = (nix flake metadata --json | from json)
   let selected = (
-    $metadata
+    nix flake metadata --json
+    | from json
     | get locks.nodes.root.inputs
     | columns
     | input list --fuzzy --multi
   )
-
-  nix flake update ...$selected
-
-  git add flake.lock
 
   let message = match ($selected | length) {
     0 => (err-exit "no selected inputs")
     1 => $"($selected | first): update flake.lock input"
     _ => $"chore: update flake.lock for inputs ($selected | str join ', ')"
   }
-  git commit -m $message
+
+  nix flake update ...$selected
+  commit-lock $message $no_push
 }

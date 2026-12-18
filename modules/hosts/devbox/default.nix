@@ -7,6 +7,7 @@
 
     features = [
       "base"
+      "fork-release-watch"
       "server"
       "terminal"
       "t3code"

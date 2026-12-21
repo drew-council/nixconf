@@ -1,10 +1,13 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 BarButton {
     id: root
 
     property bool showDate: false
+    // `date` output for New York: UTC offset, time, weekday, ISO date.
+    property list<string> nyc: []
     // V4 caches the local timezone, so refresh it each tick
     // to follow automatic-timezoned changes.
     readonly property date now: {
@@ -16,41 +19,23 @@ BarButton {
         return hours % 12 || 12;
     }
 
-    // UTC offset of America/New_York in minutes.
-    // US DST runs from the second Sunday of March, 2:00 EST,
-    // to the first Sunday of November, 2:00 EDT.
-    function nycOffset(date) {
-        const year = date.getUTCFullYear();
-        const sunday = (month, nth) => {
-            const first = new Date(Date.UTC(year, month, 1)).getUTCDay();
-            return 1 + (7 - first) % 7 + 7 * (nth - 1);
-        };
-        const start = Date.UTC(year, 2, sunday(2, 2), 7);
-        const end = Date.UTC(year, 10, sunday(10, 1), 6);
-        const t = date.getTime();
-        return t >= start && t < end ? -240 : -300;
-    }
-
     // Empty when local time already matches New York.
     function nycTime(date) {
-        const offset = nycOffset(date);
+        if (nyc.length !== 4)
+            return "";
+
+        const [zone, time, weekday, day] = nyc;
+        const sign = zone[0] === "-" ? -1 : 1;
+        const offset = sign * (Number(zone.slice(1, 3)) * 60 + Number(zone.slice(3, 5)));
         const diff = offset + date.getTimezoneOffset();
         if (diff === 0)
             return "";
 
-        const nyc = new Date(date.getTime() + offset * 60000);
-        const minutes = String(nyc.getUTCMinutes()).padStart(2, "0");
-        const meridiem = nyc.getUTCHours() < 12 ? "AM" : "PM";
-        const time = `${hour12(nyc.getUTCHours())}:${minutes} ${meridiem}`;
-
         const abs = Math.abs(diff);
-        const sign = diff > 0 ? "+" : "-";
-        const delta = `${sign}${Math.floor(abs / 60)}h${abs % 60 ? `${abs % 60}m` : ""}`;
+        const delta = `${diff > 0 ? "+" : "-"}${Math.floor(abs / 60)}h${abs % 60 ? `${abs % 60}m` : ""}`;
+        const otherDay = day === Qt.formatDate(date, "yyyy-MM-dd") ? "" : ` ${weekday}`;
 
-        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-        const day = nyc.getUTCDate() === date.getDate() ? "" : ` ${days[nyc.getUTCDay()]}`;
-
-        return `<font color="${Theme.subtext0}">NYC</font> <b>${time}</b>${day} <font color="${Theme.overlay1}">${delta}</font><hr>`;
+        return `<font color="${Theme.subtext0}">NYC</font> <b>${time}</b>${otherDay} <font color="${Theme.overlay1}">${delta}</font><hr>`;
     }
 
     function calendar(date) {
@@ -86,6 +71,20 @@ BarButton {
     tooltipFormat: Text.RichText
 
     onClicked: showDate = !showDate
+    onNowChanged: nycProc.running = true
+
+    // tzdata owns the DST rules, so ask `date` instead of computing them.
+    Process {
+        id: nycProc
+        running: true
+        command: ["@date@", "+%z|%-I:%M %p|%a|%F"]
+        environment: ({
+                TZ: ":@nycZone@"
+            })
+        stdout: StdioCollector {
+            onStreamFinished: root.nyc = text.trim().split("|")
+        }
+    }
 
     SystemClock {
         id: clock

@@ -51,6 +51,9 @@
         substituteInPlace $out/EmojiProvider.qml \
           --replace-fail "@emojiTest@" "${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt" \
           --replace-fail "@wtype@" "${lib.getExe pkgs.wtype}"
+        substituteInPlace $out/Clock.qml \
+          --replace-fail "@date@" "${lib.getExe' pkgs.coreutils "date"}" \
+          --replace-fail "@nycZone@" "${pkgs.tzdata}/share/zoneinfo/America/New_York"
         substituteInPlace $out/Dictation.qml \
           --replace-fail "@voxtype@" "${lib.optionalString config.services.voxtype.enable (lib.getExe config.services.voxtype.package)}"
       '';

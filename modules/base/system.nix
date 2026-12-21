@@ -9,7 +9,7 @@
         "fs.inotify.max_user_watches" = 4 * 1024 * 1024;
       };
 
-      time.timeZone = "America/New_York";
+      time.timeZone = lib.mkDefault "America/New_York";
 
       i18n = {
         defaultLocale = "en_US.UTF-8";

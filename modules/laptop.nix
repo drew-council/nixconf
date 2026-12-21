@@ -12,6 +12,10 @@
         };
       };
 
+      # Laptops travel, so follow the local timezone via geoclue.
+      # This makes time.timeZone null, leaving /etc/localtime to timedated.
+      services.automatic-timezoned.enable = true;
+
       # Logitech receivers lag for seconds when waking from autosuspend.
       services.udev.extraRules = ''
         ACTION=="bind", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", TEST=="power/control", ATTR{power/control}="on"

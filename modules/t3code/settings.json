@@ -18,7 +18,7 @@
     },
     {
       "provider": "antigravity",
-      "model": "gemini-4-hydrogen"
+      "model": "gemini-helium"
     },
     {
       "provider": "antigravity",
@@ -99,6 +99,7 @@
     },
     "antigravity": {
       "hiddenModels": [
+        "gemini-4-hydrogen",
         "gemini-4-argon",
         "gemini-3.8-flash",
         "gemini-3.7-flash",

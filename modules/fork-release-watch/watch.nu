@@ -5,7 +5,7 @@
 const min_age = 1hr
 
 const provider = "claudeAgent"
-const model = "claude-opus-5-5"
+const model = "claude-opus-5-6"
 const effort = "high"
 
 def main [

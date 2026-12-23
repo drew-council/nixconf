@@ -28,6 +28,24 @@ in
         dcd = "docker compose down";
         cg = "cargo";
       };
+
+      # Yazi restores the cursor style the terminal reports on startup.
+      # Herdr reports a steady block instead of the host default,
+      # so reset to the default on exit.
+      # Remove once fixed: https://github.com/herdrdev/herdr/issues/6366
+      yazi = pkgs.symlinkJoin {
+        inherit (pkgs.yazi) name meta;
+        paths = [
+          # First path wins over the original bin/yazi.
+          (pkgs.writeShellScriptBin "yazi" ''
+            ${lib.getExe pkgs.yazi} "$@"
+            status=$?
+            { printf '\033[0 q' > /dev/tty; } 2> /dev/null
+            exit "$status"
+          '')
+          pkgs.yazi
+        ];
+      };
     in
     {
       home = {
@@ -138,6 +156,7 @@ in
 
         yazi = {
           enable = true;
+          package = yazi;
           enableZshIntegration = true;
           enableFishIntegration = true;
           enableNushellIntegration = true;

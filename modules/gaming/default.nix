@@ -5,6 +5,7 @@
       environment.systemPackages = with pkgs; [
         apotris # block stacking game
         prismlauncher # Minecraft launcher
+        epic-games-launcher # Epic Games Store client
 
         # emulation
         mame # arcade emulator

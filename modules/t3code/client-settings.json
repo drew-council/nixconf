@@ -4,6 +4,7 @@
   "diffColorScheme": "red-green",
   "chatWidth": "comfortable",
   "htmlPreviewWidth": "chat",
+  "usageLimitsShowUsed": false,
   "effortDisplay": "label",
   "loadBalancingEnabled": false,
   "loadBalancingWeights": {
@@ -53,7 +54,9 @@
   "fontSmoothing": true,
   "onboardingCompletedAt": "2026-10-30T16:09:04.189Z",
   "githubStarPromptDismissed": true,
+  "labsWarningAccepted": true,
   "persistComposerContextStrip": false,
+  "sharedPanelWidth": false,
   "favorites": [],
   "providerModelPreferences": {},
   "pullRequestMergeMethodOverrides": {},
@@ -66,7 +69,9 @@
   "showSkillsInSlashMenu": true,
   "boringSidebarEnabled": false,
   "boringSidebarMultilineRows": false,
+  "threadPopoutWindowsEnabled": false,
   "toolCallVisibility": "showAll",
+  "openThreadsAtLastUserMessage": false,
   "screenReaderAnnouncements": "status",
   "screenReaderWindowTitle": false,
   "threadDetailsUsageEnabled": false,
@@ -96,7 +101,9 @@
     ],
     "keep": []
   },
+  "sidebarRowLayoutSetAt": "",
   "sidebarWorkingShelfEnabled": true,
+  "sidebarThreadGroupTint": false,
   "sidebarProjectGroupingMode": "repository",
   "sidebarProjectGroupingOverrides": {},
   "sidebarProjectSortOrder": "updated_at",
@@ -161,5 +168,6 @@
   "snapShotFlash": true,
   "snapShotAnimations": true,
   "wordWrap": true,
+  "broadcastMode": false,
   "mathRenderingEnabled": false
 }
